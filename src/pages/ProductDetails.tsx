@@ -47,7 +47,7 @@ const ProductDetails = () => {
             <p className="text-yellow-500 mb-2">
               ⭐ {product.rating}{" "}
               <span className="text-gray-500">
-                ({product.reviewCount} reviews)
+                ({product.reviewcount} reviews)
               </span>
             </p>
           )}
@@ -59,7 +59,7 @@ const ProductDetails = () => {
           )}
 
           <p className="text-gray-600 leading-relaxed mb-6">
-            {product.longDescription || product.description}
+            {product.longdescription || product.description}
           </p>
 
           <button

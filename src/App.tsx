@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import About from "./components/About";
+import Contact from "./components/Contact";
 import Category from "./components/Category";
 import Category2 from "./components/Category2";
 import Services from "./components/Services";
@@ -79,36 +81,7 @@ const App = () => {
   }
 
   
-  async function updateProduct(id: string, updates: Partial<Product>) {
-    const { data, error } = await supabase
-      .from("products")
-      .update(updates)
-      .eq("id", id)
-      .select();
-
-    if (error) {
-      console.error(error);
-    } else if (data && data.length > 0) {
-      setProducts((prev) =>
-        prev.map((p) => (p.id === id ? data[0] : p))
-      );
-    }
-  }
-
-  
-  async function deleteProduct(id: string) {
-    const { error } = await supabase
-      .from("products")
-      .delete()
-      .eq("id", id);
-
-    if (error) {
-      console.error(error);
-    } else {
-      setProducts((prev) => prev.filter((p) => p.id !== id));
-    }
-  }
-
+ 
   return (
     <>
       <Navbar
@@ -116,8 +89,6 @@ const App = () => {
        setSearchTerm={setSearchTerm}
        products={ProductsData}
        addProduct={addProduct}
-       updateProduct={updateProduct}
-       deleteProudct={deleteProduct}
        />
       <Toaster position="top-center" reverseOrder={false} />
 
@@ -134,10 +105,11 @@ const App = () => {
             <Category2 />
             <Services />
             <Banner data={BannerData} />
-            <Products searchTerm={searchTerm}  />
+            <Products searchTerm={searchTerm} products={products} />
             <TopProducts />
             <Blogs />
             <Partnership />
+            
             <Footer />
           </main>
         } />
@@ -145,6 +117,8 @@ const App = () => {
         <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="/order-summary" element={<OrderSummary />} />
         <Route path="/product/:id" element={<ProductDetails />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
 
 
       </Routes>

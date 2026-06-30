@@ -8,11 +8,11 @@ export interface Product {
   img: string;
   title: string;
   price: number;
-  aosDelay?: string;
+  aosdelay?: string;
   description?: string;
-  longDescription?: string;
+  longdescription?: string;
   rating?: number;
-  reviewCount?: number;
+  reviewcount?: number;
   sold?: number;
 }
 
@@ -34,7 +34,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ data, onAddToCart }) => {
           <div
             key={product.id}
             data-aos="fade-up"
-            data-aos-delay={product.aosDelay}
+            data-aos-delay={product.aosdelay}
             className="border rounded-xl shadow-md p-4 bg-white hover:shadow-lg transition"
           >
             {/* CLICKABLE IMAGE */}
@@ -58,7 +58,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ data, onAddToCart }) => {
               <div className="flex items-center gap-2 text-sm text-yellow-500 mt-1">
                 ⭐ {product.rating}
                 <span className="text-gray-500">
-                  ({product.reviewCount})
+                  ({product.reviewcount})
                 </span>
               </div>
             )}

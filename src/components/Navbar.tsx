@@ -7,15 +7,20 @@ import { useNavigate } from "react-router-dom";
 const MenuLinks = [
   { id: 1, name: "Home", link: "/#" },
   { id: 2, name: "Shop", link: "/#shop" },
-  { id: 3, name: "About", link: "/#about" },
+  { id: 3, name: "About", link: "/about" },
   { id: 4, name: "Blogs", link: "/#blog" },
+  { id: 5, name: "Testimonials", link: "/#Testimonials" },
+  { id: 6, name: "Contact", link: "/contact" },
 ];
 
 interface NavbarProps {
   searchTerm: string;
-  setSearchTerm: (value: string) => void;
+  setSearchTerm: React.Dispatch<React.SetStateAction<string>>;
   products: Product[];
-}
+    addProduct: (newProduct: { title: string; price: number; image: string }) => Promise<any>;
+
+};
+
 
 const Navbar: React.FC<NavbarProps> = ({
   searchTerm,
@@ -25,7 +30,6 @@ const Navbar: React.FC<NavbarProps> = ({
   const [menuOpen, setMenuOpen] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
   const navigate = useNavigate();
-
 
   const filteredProducts = products.filter((product) =>
     product.title.toLowerCase().includes(searchTerm.toLowerCase())
@@ -41,23 +45,38 @@ const Navbar: React.FC<NavbarProps> = ({
             Tech Star
           </a>
 
-          {/* 👇 MENU LINKS (DESKTOP) */}
+          {/* MENU LINKS */}
           <nav className="hidden lg:flex items-center gap-6">
             {MenuLinks.map((item) => (
-              <a
+              <button
                 key={item.id}
-                href={item.link}
+                onClick={() => {
+                  if (item.link.includes("#")) {
+                    const id = item.link.split("#")[1].toLowerCase();
+
+                    navigate("/");
+
+                    setTimeout(() => {
+                      const element = document.getElementById(id);
+                      if (element) {
+                        element.scrollIntoView({ behavior: "smooth" });
+                      }
+                    }, 100);
+                  } else {
+                    navigate(item.link);
+                  }
+                }}
                 className="font-semibold text-blue-500 hover:text-black transition"
               >
                 {item.name}
-              </a>
+              </button>
             ))}
           </nav>
 
           {/* Search + Cart + Mobile Menu */}
           <div className="flex items-center gap-3">
 
-            
+            {/* Search */}
             <div className="relative hidden sm:block w-72">
               <input
                 type="text"
@@ -73,7 +92,7 @@ const Navbar: React.FC<NavbarProps> = ({
 
               <IoMdSearch className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500" />
 
-              {/* 🔽 DROPDOWN */}
+              {/* DROPDOWN */}
               {showDropdown && searchTerm && filteredProducts.length > 0 && (
                 <ul className="absolute top-full mt-2 w-full bg-white border rounded-lg shadow-lg max-h-60 overflow-y-auto z-50">
                   {filteredProducts.slice(0, 6).map((product) => (
@@ -118,7 +137,7 @@ const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
 
-        {/* 📱 MOBILE */}
+        {/* MOBILE MENU */}
         {menuOpen && (
           <div className="lg:hidden pb-4">
             <div className="flex flex-col gap-4 mt-2">
